@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday 💙</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Dancing+Script:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0B192C;
+    --navy-mid: #1a2d47;
+    --navy-light: #243a57;
+    --white: #ffffff;
+    --cream: #faf9f7;
+    --gold: #c9a84c;
+    --gold-light: #e8d5a3;
+    --glow: #4a90d9;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; overflow-x: hidden; }
+  body { font-family: 'Inter', sans-serif; background: var(--navy); color: var(--white); overflow-x: hidden; }
+
+  /* ── LANDING ── */
+  #landing {
+    position: fixed; inset: 0; z-index: 100;
+    background: var(--cream);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  #landing.hide { opacity: 0; pointer-events: none; transform: translateY(-30px); }
+
+  .mail-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.6rem, 4vw, 2.8rem);
+    font-weight: 700; color: var(--navy);
+    letter-spacing: 0.12em; margin-bottom: 2.5rem; text-align: center;
+  }
+
+  .envelope-wrap {
+    cursor: pointer; position: relative; width: 260px;
+    transition: transform 0.3s ease; user-select: none;
+  }
+  .envelope-wrap:hover { transform: scale(1.04) translateY(-4px); }
+  .envelope-wrap:active { transform: scale(0.97); }
+  .envelope-svg { width: 100%; filter: drop-shadow(0 14px 32px rgba(11,25,44,0.22)); }
+
+  .env-flap { transform-origin: top center; transition: transform 0.6s cubic-bezier(0.4,0,0.2,1); }
+  .envelope-wrap.opening .env-flap { transform: rotateX(-160deg); }
+  .envelope-wrap.opening .env-letter { animation: letterRise 0.7s 0.3s ease forwards; }
+  @keyframes letterRise {
+    from { transform: translateY(0); opacity: 0.5; }
+    to   { transform: translateY(-40px); opacity: 1; }
+  }
+  .env-letter { transform-origin: bottom center; opacity: 0; }
+
+  .subtitle-text {
+    margin-top: 2rem;
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(1rem, 2.5vw, 1.3rem);
+    color: var(--navy); opacity: 0.65;
+  }
+
+  /* ── HERO ── */
+  #hero {
+    position: relative; min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden; background: var(--navy);
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse at 30% 60%, rgba(74,144,217,0.12) 0%, transparent 60%),
+      radial-gradient(ellipse at 75% 25%, rgba(201,168,76,0.08) 0%, transparent 55%),
+      linear-gradient(160deg, #0B192C 0%, #1a2d47 50%, #0B192C 100%);
+  }
+  .stars { position: absolute; inset: 0; pointer-events: none; }
+  .star {
+    position: absolute; width: 2px; height: 2px;
+    background: white; border-radius: 50%;
+    animation: twinkle var(--d) var(--dl) ease-in-out infinite alternate;
+  }
+  @keyframes twinkle {
+    from { opacity: 0.1; transform: scale(1); }
+    to   { opacity: 0.9; transform: scale(1.8); }
+  }
+  .particles { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+  .particle {
+    position: absolute; border-radius: 50%; opacity: 0;
+    animation: float-up var(--dur) var(--delay) ease-in-out infinite;
+  }
+  @keyframes float-up {
+    0%   { opacity: 0; transform: translateY(0) scale(0.5); }
+    20%  { opacity: var(--op); }
+    80%  { opacity: var(--op); }
+    100% { opacity: 0; transform: translateY(-120px) scale(1.2); }
+  }
+  .hero-content { position: relative; z-index: 2; text-align: center; padding: 2rem; max-width: 800px; }
+  .hero-eyebrow {
+    font-family: 'Inter', sans-serif; font-size: 0.75rem; letter-spacing: 0.3em;
+    color: var(--gold-light); text-transform: uppercase; margin-bottom: 1.5rem; opacity: 0;
+  }
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.4rem, 6vw, 5.5rem); font-weight: 300;
+    line-height: 1.15; color: var(--white); opacity: 0;
+  }
+  .hero-title em { font-style: italic; color: var(--gold-light); }
+  .hero-divider { width: 60px; height: 1px; background: var(--gold); margin: 2rem auto; opacity: 0; }
+  .hero-sub {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(1.3rem, 3vw, 2rem); color: rgba(255,255,255,0.75); opacity: 0;
+  }
+
+  /* ── LETTER ── */
+  #letter { background: var(--navy); padding: 6rem 1.5rem; position: relative; overflow: visible; }
+  .letter-container { max-width: 820px; margin: 0 auto; position: relative; }
+  .letter-paper {
+    background: var(--white); border-radius: 4px;
+    padding: clamp(2rem, 5vw, 4rem); position: relative;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.08), 0 20px 60px rgba(0,0,0,0.35);
+    opacity: 0; transform: translateY(40px);
+  }
+  .rose-deco {
+    position: absolute; top: -30px; left: -25px; width: 120px;
+    opacity: 0.9; pointer-events: none; z-index: 2;
+  }
+  .rose-deco-right {
+    position: absolute; bottom: -20px; right: -20px; width: 100px;
+    transform: scaleX(-1) rotate(-20deg); opacity: 0.7; pointer-events: none; z-index: 2;
+  }
+
+  /* Polaroid pinned on letter */
+  .letter-polaroid {
+    position: absolute; top: -20px; right: -70px; width: 140px;
+    background: white; padding: 10px 10px 30px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.3); transform: rotate(6deg); z-index: 3;
+  }
+  .letter-polaroid img {
+    width: 100%; aspect-ratio: 1; object-fit: cover; display: block;
+  }
+  .pol-pin {
+    position: absolute; top: -8px; left: 50%; transform: translateX(-50%);
+    width: 14px; height: 14px;
+    background: radial-gradient(circle at 40% 40%, #e8e0c0, #c9a84c);
+    border-radius: 50%; box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+  }
+  .pol-caption { font-family: 'Dancing Script', cursive; font-size: 0.65rem; color: #555; text-align: center; margin-top: 6px; }
+
+  .letter-lines {
+    position: absolute; inset: 0; padding: clamp(2rem,5vw,4rem);
+    pointer-events: none; overflow: hidden; border-radius: 4px;
+  }
+  .letter-lines::after {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+    background: repeating-linear-gradient(
+      transparent, transparent 33px,
+      rgba(11,25,44,0.06) 33px, rgba(11,25,44,0.06) 34px
+    );
+    background-position: 0 calc(clamp(2rem,5vw,4rem) + 30px);
+  }
+  .letter-title { font-family: 'Dancing Script', cursive; font-size: clamp(2.2rem, 5vw, 3.5rem); color: var(--navy); margin-bottom: 0.25rem; }
+  .letter-dateline { font-family: 'Cormorant Garamond', serif; font-size: 0.8rem; letter-spacing: 0.1em; color: #999; margin-bottom: 2rem; text-transform: uppercase; }
+  .letter-body { font-family: 'Cormorant Garamond', serif; font-size: clamp(1rem, 2vw, 1.2rem); line-height: 1.95; color: #2a2a2a; }
+  .letter-body p { margin-bottom: 1.4rem; }
+  .letter-sign { margin-top: 2.5rem; font-family: 'Dancing Script', cursive; font-size: 1.6rem; color: var(--navy); text-align: right; }
+
+  /* ── GALLERY ── */
+  #gallery { background: var(--navy); padding: 5rem 1.5rem 6rem; position: relative; overflow: hidden; }
+  .section-label { text-align: center; margin-bottom: 3.5rem; }
+  .section-eyebrow { font-family: 'Inter', sans-serif; font-size: 0.7rem; letter-spacing: 0.3em; color: var(--gold); text-transform: uppercase; margin-bottom: 0.75rem; }
+  .section-title { font-family: 'Dancing Script', cursive; font-size: clamp(2.4rem, 5vw, 4rem); color: var(--white); }
+
+  .gallery-grid {
+    max-width: 1000px; margin: 0 auto;
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: 1.5rem; align-items: start;
+  }
+  .polaroid {
+    background: white; padding: 10px 10px 38px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.4); opacity: 0;
+    cursor: pointer; transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .polaroid:hover { transform: scale(1.05) rotate(0deg) !important; box-shadow: 0 16px 48px rgba(0,0,0,0.55); position: relative; z-index: 10; }
+  .polaroid img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; }
+  .pol-text { font-family: 'Dancing Script', cursive; font-size: 0.8rem; color: #444; text-align: center; margin-top: 8px; }
+
+  /* ── PLAYER SECTION ── */
+  #player-section { background: var(--navy-mid); padding: 5rem 1.5rem 6rem; position: relative; overflow: hidden; }
+  .player-bg {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 50% 0%, rgba(74,144,217,0.12) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .player-closing-wrap {
+    max-width: 900px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; align-items: start;
+  }
+ @media (max-width: 640px) {
+  .player-closing-wrap { grid-template-columns: 1fr; }
+  .letter-polaroid {
+    position: static;       /* tidak melayang keluar */
+    transform: rotate(3deg);
+    width: 120px;
+    margin: 0 auto 1.5rem;
+    display: block;         /* tampil normal */
+  }
+}
+
+  /* ── YOUTUBE EMBED CARD ── */
+  .player-card {
+    position: relative; opacity: 0; transform: translateY(30px);
+    border-radius: 18px;
+    padding: 6px;
+    background: linear-gradient(135deg, rgba(74,144,217,0.5), rgba(201,168,76,0.4), rgba(74,144,217,0.5));
+    animation: glow-pulse 3s ease-in-out infinite;
+    box-shadow: 0 0 40px rgba(74,144,217,0.25), 0 0 80px rgba(74,144,217,0.12);
+  }
+  @keyframes glow-pulse {
+    0%,100% { box-shadow: 0 0 30px rgba(74,144,217,0.3), 0 0 70px rgba(74,144,217,0.12); }
+    50%      { box-shadow: 0 0 55px rgba(74,144,217,0.5), 0 0 120px rgba(74,144,217,0.22); }
+  }
+  .player-inner {
+    border-radius: 13px; overflow: hidden;
+    background: #000;
+    aspect-ratio: 16/9;
+    width: 100%;
+  }
+  .player-inner iframe {
+    width: 100%; height: 100%; display: block; border: none;
+  }
+
+  /* ── NOTE CARD ── */
+  .note-card {
+    background: var(--white); border-radius: 4px; padding: 2rem 1.8rem 2.5rem;
+    position: relative; box-shadow: 0 10px 40px rgba(0,0,0,0.35);
+    opacity: 0; transform: translateY(30px);
+  }
+  .ribbon-deco { position: absolute; top: -22px; left: 50%; transform: translateX(-50%); width: 100px; }
+  .note-polaroid { width: 90px; background: white; padding: 6px 6px 22px; box-shadow: 0 4px 14px rgba(0,0,0,0.2); transform: rotate(-4deg); margin: 1.5rem auto 1rem; border: 1px solid #eee; }
+  .note-polaroid img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; }
+  .note-pol-cap { font-family: 'Dancing Script', cursive; font-size: 0.6rem; text-align: center; margin-top: 4px; color: #666; }
+  .note-title { font-family: 'Dancing Script', cursive; font-size: 1.7rem; color: var(--navy); text-align: center; margin-bottom: 0.8rem; }
+  .note-body { font-family: 'Cormorant Garamond', serif; font-size: 0.95rem; line-height: 1.8; color: #333; text-align: center; }
+  .note-sign { font-family: 'Dancing Script', cursive; font-size: 1.3rem; color: var(--navy); text-align: center; margin-top: 1rem; }
+
+  /* ── FOOTER ── */
+  footer { background: var(--navy); text-align: center; padding: 2.5rem 1rem; border-top: 1px solid rgba(255,255,255,0.06); }
+  footer p { font-family: 'Dancing Script', cursive; font-size: 1.1rem; color: rgba(255,255,255,0.35); }
+
+  /* ── FADE UP ── */
+  .fade-up { opacity: 0; transform: translateY(40px); transition: opacity 0.8s ease, transform 0.8s ease; }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── MUSIC NOTE RAIN ── */
+  .note-rain { position: fixed; inset: 0; pointer-events: none; z-index: 200; overflow: hidden; display: none; }
+  .note-rain.active { display: block; }
+  .music-note { position: absolute; top: -30px; font-size: 1.2rem; opacity: 0; animation: note-fall 4s ease-in forwards; }
+  @keyframes note-fall {
+    0%   { opacity: 0; transform: translateY(0) rotate(0deg); }
+    10%  { opacity: 0.9; }
+    90%  { opacity: 0.7; }
+    100% { opacity: 0; transform: translateY(105vh) rotate(360deg); }
+  }
+
+  /* ── YT STATUS TAG ── */
+  .yt-status {
+    display: inline-block; margin-bottom: 0.8rem;
+    padding: 2px 10px; border-radius: 20px;
+    background: rgba(74,144,217,0.15); border: 1px solid rgba(74,144,217,0.3);
+    font-size: 0.65rem; color: var(--glow); letter-spacing: 0.1em; text-transform: uppercase;
+    font-family: 'Inter', sans-serif;
+  }
+
+  /* ── SONG INFO BAR ── */
+  .song-info-bar {
+    display: flex; align-items: center; gap: 0.9rem;
+    margin-top: 0.9rem;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(201,168,76,0.18);
+    border-radius: 12px;
+    padding: 0.65rem 1rem;
+    backdrop-filter: blur(6px);
+  }
+  .song-vinyl {
+    width: 38px; height: 38px; flex-shrink: 0;
+    border-radius: 50%;
+    background: conic-gradient(#1a1a1a 0deg, #2a2a2a 40deg, #111 80deg, #2a2a2a 120deg, #1a1a1a 160deg, #222 200deg, #111 240deg, #222 280deg, #1a1a1a 320deg, #111 360deg);
+    box-shadow: 0 0 0 3px rgba(201,168,76,0.35), 0 0 12px rgba(201,168,76,0.15);
+    position: relative; display: flex; align-items: center; justify-content: center;
+    animation: spin-vinyl 4s linear infinite;
+  }
+  .song-vinyl::after {
+    content: ''; width: 10px; height: 10px; border-radius: 50%;
+    background: radial-gradient(circle, #c9a84c 30%, #0B192C 100%);
+    position: absolute;
+  }
+  @keyframes spin-vinyl {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+  }
+  .song-text { flex: 1; min-width: 0; }
+  .song-title-label {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.95rem; font-weight: 700;
+    color: var(--white); white-space: nowrap;
+    overflow: hidden; text-overflow: ellipsis;
+    letter-spacing: 0.01em;
+  }
+  .song-artist-label {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.72rem; color: var(--gold-light);
+    margin-top: 1px; letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .song-wave {
+    display: flex; align-items: center; gap: 2px; flex-shrink: 0;
+  }
+  .song-wave span {
+    display: block; width: 3px; border-radius: 2px;
+    background: var(--gold);
+    animation: wave-bar 0.9s ease-in-out infinite alternate;
+  }
+  .song-wave span:nth-child(1) { height: 8px;  animation-delay: 0s; }
+  .song-wave span:nth-child(2) { height: 14px; animation-delay: 0.15s; }
+  .song-wave span:nth-child(3) { height: 10px; animation-delay: 0.3s; }
+  .song-wave span:nth-child(4) { height: 18px; animation-delay: 0.45s; }
+  .song-wave span:nth-child(5) { height: 10px; animation-delay: 0.6s; }
+  @keyframes wave-bar {
+    from { transform: scaleY(0.4); opacity: 0.5; }
+    to   { transform: scaleY(1);   opacity: 1; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════
+  ✏️  KONFIGURASI — edit bagian ini saja
+════════════════════════════════════════
+
+  FOTO:
+  - Taruh semua file HTML + foto di folder yang sama
+  - Ganti nama file foto di bawah
+
+  MUSIK (YouTube):
+  - Buka video YouTube yang diinginkan
+  - Salin VIDEO ID dari URL (contoh: https://youtu.be/2Vv-BfVoq4g → ID = 2Vv-BfVoq4g)
+  - Tempel di YOUTUBE_CONFIG di bawah
+
+═══════════════════════════════════════ -->
+
+<script>
+// ═══ KONFIGURASI FOTO ═══
+const CONFIG = {
+
+  // Foto hero (background banner besar)
+  heroPhoto: 'foto-hero.jpg',   // ← ganti nama file foto kamu
+
+  // Foto di surat (polaroid yang ditempel)
+  letterPhoto: 'foto-surat.jpg',  // ← ganti
+
+  // Foto penutup (di note card bawah)
+  closingPhoto: 'foto-penutup.jpg',  // ← ganti
+
+  // Galeri foto + caption (tambah/kurangi sesukanya)
+  gallery: [
+    { file: 'foto1.jpg',  caption: 'our first adventure', rot: -4 },
+    { file: 'foto2.jpg',  caption: 'that rainy day ☔',   rot:  3 },
+    { file: 'foto3.jpg',  caption: 'golden hour ✨',       rot: -2 },
+    { file: 'foto4.jpg',  caption: 'laughing too hard 😂', rot:  5 },
+    { file: 'foto5.jpg',  caption: 'favourite spot 🍜',    rot: -5 },
+    { file: 'foto6.jpg',  caption: 'silly selfies 📸',     rot:  2 },
+    { file: 'foto7.jpg',  caption: 'road trip vibes 🚗',   rot: -3 },
+    { file: 'foto8.jpg',  caption: 'stargazing 🌌',        rot:  4 },
+  ],
+};
+
+// ═══ KONFIGURASI YOUTUBE ═══
+const YT_CONFIG = {
+  videoId:  'ulOb9gIGGd0',        // ← ganti dengan YouTube Video ID kamu
+  songTitle: 'My Head',            // ← nama lagu
+  artist:    'Westlife',         // ← nama artis
+  startAt:   0,                    // ← mulai dari detik ke berapa (0 = dari awal)
+};
+</script>
+
+<!-- ════════ JANGAN EDIT DI BAWAH INI (kecuali mau ubah teks surat) ════════ -->
+
+<div class="note-rain" id="noteRain"></div>
+
+<!-- ═══ LANDING ═══ -->
+<div id="landing">
+  <h1 class="mail-title">YOU GOT A MAIL!</h1>
+  <div class="envelope-wrap" id="envelope" onclick="openEnvelope()">
+    <svg class="envelope-svg" viewBox="0 0 260 180" xmlns="http://www.w3.org/2000/svg">
+      <ellipse cx="130" cy="175" rx="100" ry="6" fill="rgba(11,25,44,0.15)"/>
+      <rect x="10" y="50" width="240" height="125" rx="4" fill="#0B192C"/>
+      <polygon points="10,50 130,115 10,175" fill="#0d1f36"/>
+      <polygon points="250,50 130,115 250,175" fill="#0d1f36"/>
+      <line x1="10" y1="175" x2="250" y2="175" stroke="#152338" stroke-width="1"/>
+      <g class="env-flap" style="transform-box:fill-box;">
+        <polygon points="10,50 130,115 250,50" fill="#162843"/>
+        <line x1="10" y1="50" x2="130" y2="115" stroke="#1e3a5a" stroke-width="1"/>
+        <line x1="250" y1="50" x2="130" y2="115" stroke="#1e3a5a" stroke-width="1"/>
+      </g>
+      <g transform="translate(130,113)">
+        <circle r="18" fill="#8b1a1a"/>
+        <circle r="18" fill="url(#sealGrad)" opacity="0.9"/>
+        <path d="M0,-7 C-5,-12 -12,-8 -12,-2 C-12,4 0,12 0,12 C0,12 12,4 12,-2 C12,-8 5,-12 0,-7 Z" fill="rgba(255,255,255,0.5)" stroke="rgba(255,255,255,0.3)" stroke-width="0.5"/>
+        <circle r="18" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="1"/>
+        <circle r="14" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="1" stroke-dasharray="3 2"/>
+      </g>
+      <g class="env-letter">
+        <rect x="90" y="20" width="80" height="70" rx="2" fill="#faf9f7"/>
+        <line x1="100" y1="38" x2="170" y2="38" stroke="#ddd" stroke-width="1.5"/>
+        <line x1="100" y1="46" x2="170" y2="46" stroke="#ddd" stroke-width="1.5"/>
+        <line x1="100" y1="54" x2="155" y2="54" stroke="#ddd" stroke-width="1.5"/>
+        <text x="130" y="72" text-anchor="middle" font-family="Georgia" font-size="14" fill="#c9a84c">♥</text>
+      </g>
+      <defs>
+        <radialGradient id="sealGrad" cx="35%" cy="35%">
+          <stop offset="0%" stop-color="#c0392b"/>
+          <stop offset="100%" stop-color="#7b0d0d"/>
+        </radialGradient>
+      </defs>
+    </svg>
+  </div>
+  <p class="subtitle-text">tap the envelope for the surprise...</p>
+</div>
+
+<!-- ═══ MAIN CONTENT ═══ -->
+<div id="main-content">
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-bg" id="heroBg"></div>
+    <div class="stars" id="starsContainer"></div>
+    <div class="particles" id="particles"></div>
+    <svg style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0.06" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid slice">
+      <circle cx="500" cy="300" r="350" fill="none" stroke="white" stroke-width="1"/>
+      <circle cx="500" cy="300" r="250" fill="none" stroke="white" stroke-width="0.5"/>
+    </svg>
+    <div class="hero-content">
+      <p class="hero-eyebrow" id="heroEyebrow">✦ for the one who holds my heart ✦</p>
+      <h2 class="hero-title" id="heroTitle">HAPPY BIRTHDAY<br>to my <em>favorite</em> person</h2>
+      <div class="hero-divider" id="heroDivider"></div>
+      <p class="hero-sub" id="heroSub">today the stars shine brighter for you 🌙</p>
+    </div>
+  </section>
+
+  <!-- LETTER -->
+  <section id="letter">
+    <div class="letter-container">
+      <div class="letter-paper" id="letterPaper">
+        <div class="letter-lines"></div>
+
+        <!-- Rose SVG deco kiri -->
+        <svg class="rose-deco" viewBox="0 0 120 150" xmlns="http://www.w3.org/2000/svg">
+          <path d="M60 150 Q55 120 58 90 Q60 70 60 50" stroke="#1a3a5c" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <path d="M58 100 Q40 90 38 75 Q55 82 58 100Z" fill="#1a3a5c" opacity="0.7"/>
+          <path d="M60 85 Q78 72 80 57 Q65 68 60 85Z" fill="#1a3a5c" opacity="0.6"/>
+          <ellipse cx="60" cy="42" rx="16" ry="12" fill="#0B192C" transform="rotate(-10,60,42)"/>
+          <path d="M44 38 Q50 20 60 18 Q70 20 76 38 Q68 30 60 28 Q52 30 44 38Z" fill="#1a3a5c"/>
+          <path d="M48 46 Q44 32 60 24 Q60 36 56 44Z" fill="#243a57" opacity="0.8"/>
+          <path d="M72 46 Q76 32 60 24 Q60 36 64 44Z" fill="#152b45" opacity="0.8"/>
+          <ellipse cx="60" cy="40" rx="8" ry="6" fill="#0f2238"/>
+          <text x="18" y="30" font-size="10" fill="#c9a84c" opacity="0.6">✦</text>
+        </svg>
+
+        <!-- Rose SVG deco kanan -->
+        <svg class="rose-deco-right" viewBox="0 0 120 150" xmlns="http://www.w3.org/2000/svg">
+          <path d="M60 150 Q55 120 58 90 Q60 70 60 50" stroke="#1a3a5c" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <path d="M58 100 Q40 90 38 75 Q55 82 58 100Z" fill="#1a3a5c" opacity="0.7"/>
+          <path d="M60 85 Q78 72 80 57 Q65 68 60 85Z" fill="#1a3a5c" opacity="0.6"/>
+          <ellipse cx="60" cy="42" rx="16" ry="12" fill="#0B192C" transform="rotate(-10,60,42)"/>
+          <path d="M44 38 Q50 20 60 18 Q70 20 76 38 Q68 30 60 28 Q52 30 44 38Z" fill="#1a3a5c"/>
+          <ellipse cx="60" cy="40" rx="8" ry="6" fill="#0f2238"/>
+        </svg>
+
+
+        <h3 class="letter-title">A letter for you</h3>
+        <p class="letter-dateline">on this beautiful day — your birthday</p>
+
+        <!-- Polaroid foto di surat -->
+        <div class="letter-polaroid">
+          <div class="pol-pin"></div>
+          <img id="letterPhoto" src="" alt="us" onerror="this.style.background='linear-gradient(135deg,#c8dff5,#8db4d8)';this.removeAttribute('src')">
+          <p class="pol-caption">us ♥</p>
+        </div>
+        
+        <!-- ✏️ EDIT ISI SURAT DI SINI -->
+        <div class="letter-body">
+          <p>My dearest,</p>
+          <p>On this day — the day you came into this world and, eventually, into mine — I find myself overwhelmed with gratitude. Not the quiet kind, but the kind that makes your chest feel full, the kind that makes ordinary moments feel like gifts.</p>
+          <p>You are the person I reach for at the end of every hard day. The one whose laugh I can hear in my head when something good happens before I've even had the chance to tell you. You make ordinary Tuesdays feel like something worth remembering.</p>
+          <p>I have loved watching you grow — your courage, your softness, the way you care so deeply about everything and everyone around you. But most of all, I love that you let me be part of your life. That is not something I take lightly.</p>
+          <p>So today, I am celebrating not just your birthday — but every version of you that has led to this moment. Every choice, every laugh, every quiet night — I would choose all of it, again and again, as long as you are in it.</p>
+          <p>Happy birthday, my favorite person in the whole world. May this year be as beautiful as you are to me.</p>
+          <p>With all my love, always —</p>
+        </div>
+        <!-- ✏️ SAMPAI SINI -->
+
+        <div class="letter-sign">yours, forever ♥</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="gallery">
+    <div class="section-label fade-up">
+      <p class="section-eyebrow">a collection of us</p>
+      <h3 class="section-title">Our Memories</h3>
+    </div>
+    <div class="gallery-grid" id="galleryGrid"></div>
+  </section>
+
+  <!-- PLAYER & CLOSING -->
+  <section id="player-section">
+    <div class="player-bg"></div>
+    <div class="section-label fade-up" style="margin-bottom:3rem">
+      <p class="section-eyebrow">a song just for you</p>
+      <h3 class="section-title">Our Song</h3>
+    </div>
+
+    <div class="player-closing-wrap">
+
+      <!-- YouTube Embed -->
+      <div class="player-card" id="playerCard">
+        <div class="player-inner">
+          <iframe
+            id="ytEmbed"
+            src=""
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen>
+          </iframe>
+        </div>
+        <div class="song-info-bar">
+          <div class="song-vinyl"></div>
+          <div class="song-text">
+            <div class="song-title-label" id="songTitleDisplay">—</div>
+            <div class="song-artist-label" id="songArtistDisplay">—</div>
+          </div>
+          <div class="song-wave">
+            <span></span><span></span><span></span><span></span><span></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Note card penutup -->
+      <div class="note-card" id="noteCard">
+        <svg class="ribbon-deco" viewBox="0 0 100 44" xmlns="http://www.w3.org/2000/svg">
+          <path d="M50 22 Q30 4 10 8 Q28 18 50 22 Q72 18 90 8 Q70 4 50 22Z" fill="#0B192C"/>
+          <path d="M50 22 Q30 40 10 36 Q28 26 50 22 Q72 26 90 36 Q70 40 50 22Z" fill="#162843"/>
+          <circle cx="50" cy="22" r="6" fill="#1a3a5c"/>
+          <circle cx="50" cy="22" r="3.5" fill="#c9a84c"/>
+        </svg>
+
+        <div class="note-polaroid">
+          <img id="closingPhoto" src="" alt="us" style="width:100%;aspect-ratio:1;object-fit:cover;display:block;" onerror="this.style.background='linear-gradient(135deg,#c8dff5,#8ab4d8)';this.removeAttribute('src')">
+          <p class="note-pol-cap">happy birthday!</p>
+        </div>
+
+        <h4 class="note-title">one last thing…</h4>
+        <!-- ✏️ Edit pesan penutup di sini -->
+        <p class="note-body">
+          No gift could ever be enough for someone who gives so much every single day — your time, your warmth, your whole heart.<br><br>
+          So this little corner of the internet is yours. A reminder that you are deeply, endlessly loved.<br><br>
+          Wishing you a birthday as magical as you make every day feel for me. 🌙✨
+        </p>
+        <p class="note-sign">— yours always 💙</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>made with love, just for you ♥</p>
+  </footer>
+</div>
+
+<script>
+// ── APPLY CONFIG ──
+document.addEventListener('DOMContentLoaded', () => {
+  // Foto surat & penutup
+  const lp = document.getElementById('letterPhoto');
+  lp.src = CONFIG.letterPhoto;
+
+  const cp = document.getElementById('closingPhoto');
+  cp.src = CONFIG.closingPhoto;
+
+  // Hero photo as overlay
+  if (CONFIG.heroPhoto) {
+    const heroBg = document.getElementById('heroBg');
+    heroBg.style.backgroundImage = `url('${CONFIG.heroPhoto}')`;
+    heroBg.style.backgroundSize = 'cover';
+    heroBg.style.backgroundPosition = 'center';
+    heroBg.style.backgroundBlendMode = 'overlay';
+    // Keep dark overlay readable
+    const overlay = document.createElement('div');
+    overlay.style.cssText = 'position:absolute;inset:0;background:rgba(11,25,44,0.62);';
+    heroBg.after(overlay);
+  }
+
+  // YouTube embed
+  const startParam = YT_CONFIG.startAt ? `&start=${YT_CONFIG.startAt}` : '';
+  document.getElementById('ytEmbed').src =
+    `https://www.youtube.com/embed/${YT_CONFIG.videoId}?rel=0&modestbranding=1${startParam}`;
+
+  // Song title & artist
+  if (YT_CONFIG.songTitle) document.getElementById('songTitleDisplay').textContent = YT_CONFIG.songTitle;
+  if (YT_CONFIG.artist)    document.getElementById('songArtistDisplay').textContent = YT_CONFIG.artist;
+
+  // Build gallery
+  buildGallery();
+});
+
+// ── STARS ──
+const starsEl = document.getElementById('starsContainer');
+for (let i = 0; i < 120; i++) {
+  const s = document.createElement('div');
+  s.className = 'star';
+  s.style.cssText = `left:${Math.random()*100}%;top:${Math.random()*100}%;
+    --d:${2+Math.random()*4}s;--dl:${Math.random()*5}s;
+    opacity:${0.2+Math.random()*0.6};
+    width:${1+Math.random()*2}px;height:${1+Math.random()*2}px`;
+  starsEl.appendChild(s);
+}
+
+// ── PARTICLES ──
+const pEl = document.getElementById('particles');
+['rgba(74,144,217,0.5)','rgba(201,168,76,0.4)','rgba(255,255,255,0.3)'].forEach((c, ci) => {
+  for (let i = 0; i < 8; i++) {
+    const p = document.createElement('div');
+    const sz = 2 + Math.random() * 5;
+    p.className = 'particle';
+    p.style.cssText = `left:${Math.random()*100}%;bottom:${Math.random()*30}%;
+      width:${sz}px;height:${sz}px;background:${c};
+      --dur:${4+Math.random()*6}s;--delay:${Math.random()*6}s;
+      --op:${0.4+Math.random()*0.5}`;
+    pEl.appendChild(p);
+  }
+});
+
+// ── GALLERY ──
+function buildGallery() {
+  const grid = document.getElementById('galleryGrid');
+  CONFIG.gallery.forEach((m, i) => {
+    const div = document.createElement('div');
+    div.className = 'polaroid fade-up';
+    div.style.transform = `rotate(${m.rot}deg)`;
+    div.dataset.delay = (i * 0.08).toFixed(2);
+    div.innerHTML = `<img src="${m.file}" alt="${m.caption}" onerror="this.style.cssText='width:100%;aspect-ratio:1;display:block;background:linear-gradient(135deg,#c8dff5,#8ab4d8)';this.removeAttribute('src')">
+      <p class="pol-text">${m.caption}</p>`;
+    grid.appendChild(div);
+  });
+}
+
+// ── ENVELOPE OPEN ──
+function openEnvelope() {
+  const env = document.getElementById('envelope');
+  const landing = document.getElementById('landing');
+  if (env.dataset.opened) return;
+  env.dataset.opened = '1';
+  env.classList.add('opening');
+
+  const rain = document.getElementById('noteRain');
+  rain.classList.add('active');
+  const notes = ['♩','♪','♫','♬','🎵','💙','✨'];
+  for (let i = 0; i < 20; i++) {
+    setTimeout(() => {
+      const n = document.createElement('div');
+      n.className = 'music-note';
+      n.textContent = notes[Math.floor(Math.random() * notes.length)];
+      n.style.cssText = `left:${Math.random()*95}%;font-size:${1+Math.random()}rem;animation-duration:${3+Math.random()*2}s;animation-delay:${Math.random()*0.3}s`;
+      rain.appendChild(n);
+      setTimeout(() => n.remove(), 5000);
+    }, i * 120);
+  }
+
+  setTimeout(() => {
+    rain.classList.remove('active');
+    landing.classList.add('hide');
+    document.body.style.overflow = 'auto';
+setTimeout(() => {
+      animateHero();
+      setupScrollAnimations();
+    }, 400);
+  }, 900);
+}
+
+function animateHero() {
+  ['heroEyebrow','heroTitle','heroDivider','heroSub'].forEach((id, i) => {
+    setTimeout(() => {
+      const el = document.getElementById(id);
+      el.style.transition = 'opacity 1s ease, transform 1s ease';
+      el.style.opacity = '1';
+      el.style.transform = 'translateY(0)';
+    }, 200 + i * 200);
+  });
+}
+
+function setupScrollAnimations() {
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('visible');
+      if (['letterPaper','playerCard','noteCard'].includes(e.target.id)) {
+        e.target.style.transition = 'opacity 0.9s ease, transform 0.9s ease';
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-up, #letterPaper, #playerCard, #noteCard').forEach(el => obs.observe(el));
+
+  const polObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      const rot = e.target.style.transform.match(/-?\d+/)?.[0] || 0;
+      e.target.style.transition = `opacity 0.7s ease ${e.target.dataset.delay||0}s, transform 0.7s ease ${e.target.dataset.delay||0}s`;
+      e.target.style.opacity = '1';
+      e.target.style.transform = `rotate(${rot}deg)`;
+    });
+  }, { threshold: 0.08 });
+
+  document.querySelectorAll('.polaroid').forEach(el => polObs.observe(el));
+}
+
+document.body.style.overflow = 'hidden';
+</script>
+</body>
+</html>
